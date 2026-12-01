@@ -67,5 +67,50 @@ public class Examen {
             chinchetasPosicion[i][1] = -1;
             chinchetasOrden[i] = -1;
         }
+   String mensaje = "";
+        boolean jugando = true;
 
-     
+        while (jugando) {
+            limpiarPantalla();
+            dibujarMapa(mundo, mosaicos, posicionJugador, altoVista, anchoVista, chinchetasPosicion, chinchetasOrden, siguienteChinchetaRecoger, modo);
+
+            System.out.println("Posicion: [" + posicionJugador[0] + ", " + posicionJugador[1] + "]");
+            if (modo == 0) {
+                System.out.println("Modo: aqui dejaremosl as chicnchetas (" + chinchetasColocadas + "/5) - [WASD] Mover | [P] Poner chincheta | [E] Salir");
+            } else {
+                int idObjetivo = chinchetasOrden[siguienteChinchetaRecoger];
+                System.out.println("Modo: Aqui se busca la schichetas en su orde n- Siguiente chincheta #" + (idObjetivo + 1) + " en [" + chinchetasPosicion[idObjetivo][0] + ", " + chinchetasPosicion[idObjetivo][1] + "] | [WASD] Mover | [R] Recoger | [E] Salir");
+            }
+
+            if (!mensaje.equals("")) {
+                System.out.println(mensaje);
+                mensaje = "";
+            }
+
+
+            System.out.print("Accion: ");
+            String entrada = usuario.nextLine();
+
+            if (entrada.equalsIgnoreCase("e")) {
+                jugando = false;
+            } else if (entrada.equalsIgnoreCase("w") || entrada.equalsIgnoreCase("a") || entrada.equalsIgnoreCase("s") || entrada.equalsIgnoreCase("d")) {
+                moverJugador(entrada, posicionJugador, limitesMapa);
+            } else if (entrada.equalsIgnoreCase("p")) {
+                if (modo == 0 && chinchetasColocadas < 5) {
+                    if (!hayChinchetaEn(posicionJugador[0], posicionJugador[1], chinchetasPosicion)) {
+                        chinchetasPosicion[chinchetasColocadas][0] = posicionJugador[0];
+                        chinchetasPosicion[chinchetasColocadas][1] = posicionJugador[1];
+                        chinchetasOrden[chinchetasColocadas] = chinchetasColocadas;
+                        chinchetasColocadas++;
+                        mensaje = "Chincheta #" + chinchetasColocadas + " colocada.";
+                        if (chinchetasColocadas == 5) {
+                            modo = 1;
+                            mensaje = "A reocgerlas en el orden de como las dejaste .";
+                        }
+                    } else {
+                        mensaje = "Ya hay una chincheta en esta posicion.";
+                    }
+                }else if ( (entrada.equalsIgnoreCase("e ")){
+                    
+                }
+          
