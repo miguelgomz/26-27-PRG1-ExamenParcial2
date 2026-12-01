@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Examen {
+public class Examen_Chinchetas {
     public static void main(String[] args) {
         Scanner usuario = new Scanner(System.in);
 
@@ -67,7 +67,8 @@ public class Examen {
             chinchetasPosicion[i][1] = -1;
             chinchetasOrden[i] = -1;
         }
-   String mensaje = "";
+
+        String mensaje = "";
         boolean jugando = true;
 
         while (jugando) {
@@ -76,10 +77,10 @@ public class Examen {
 
             System.out.println("Posicion: [" + posicionJugador[0] + ", " + posicionJugador[1] + "]");
             if (modo == 0) {
-                System.out.println("Modo: aqui dejaremosl as chicnchetas (" + chinchetasColocadas + "/5) - [WASD] Mover | [P] Poner chincheta | [E] Salir");
+                System.out.println("Modo: este dejara a chicnchet as (" + chinchetasColocadas + "/5) - [WASD] Mover | [P] Poner chincheta | [E] Salir");
             } else {
                 int idObjetivo = chinchetasOrden[siguienteChinchetaRecoger];
-                System.out.println("Modo: Aqui se busca la schichetas en su orde n- Siguiente chincheta #" + (idObjetivo + 1) + " en [" + chinchetasPosicion[idObjetivo][0] + ", " + chinchetasPosicion[idObjetivo][1] + "] | [WASD] Mover | [R] Recoger | [E] Salir");
+                System.out.println("Modo: este recogera  - Siguiente chincheta #" + (idObjetivo + 1) + " en [" + chinchetasPosicion[idObjetivo][0] + ", " + chinchetasPosicion[idObjetivo][1] + "] | [WASD] Mover | [R] Recoger | [E] Salir");
             }
 
             if (!mensaje.equals("")) {
@@ -87,11 +88,11 @@ public class Examen {
                 mensaje = "";
             }
 
-
-            System.out.print("Accion: ");
+            System.out.print("Empezar : ");
             String entrada = usuario.nextLine();
 
             if (entrada.equalsIgnoreCase("e")) {
+            System.out.print("Cerrando e eporgrama ");
                 jugando = false;
             } else if (entrada.equalsIgnoreCase("w") || entrada.equalsIgnoreCase("a") || entrada.equalsIgnoreCase("s") || entrada.equalsIgnoreCase("d")) {
                 moverJugador(entrada, posicionJugador, limitesMapa);
@@ -105,12 +106,35 @@ public class Examen {
                         mensaje = "Chincheta #" + chinchetasColocadas + " colocada.";
                         if (chinchetasColocadas == 5) {
                             modo = 1;
-                            mensaje = "A reocgerlas en el orden de como las dejaste .";
+                            mensaje = "Has puesto las 5 chinchetas. Ahora recogelas en el orden en que las dejaste.";
                         }
                     } else {
                         mensaje = "Ya hay una chincheta en esta posicion.";
                     }
-                }else if ( (entrada.equalsIgnoreCase("e ")){
-                    
                 }
-          
+            } else if (entrada.equalsIgnoreCase("r")) {
+                if (modo == 1) {
+                    int idObjetivo = chinchetasOrden[siguienteChinchetaRecoger];
+                    if (posicionJugador[0] == chinchetasPosicion[idObjetivo][0] && posicionJugador[1] == chinchetasPosicion[idObjetivo][1]) {
+                        chinchetasPosicion[idObjetivo][0] = -1;
+                        chinchetasPosicion[idObjetivo][1] = -1;
+                        siguienteChinchetaRecoger++;
+                        mensaje = "Chincheta #" + (idObjetivo + 1) + " recogida.";
+                        if (siguienteChinchetaRecoger == 5) {
+                            modo = 0;
+                            chinchetasColocadas = 0;
+                            siguienteChinchetaRecoger = 0;
+                            for (int i = 0; i < 5; i++) {
+                                chinchetasOrden[i] = -1;
+                            }
+                            mensaje = "Has recogido todas las chinchetas en orden. Puedes volver a colocarlas.";
+                        }
+                    } else {
+                        mensaje = "Aqui no esta la chincheta #" + (idObjetivo + 1) + ".";
+                    }
+                }
+            }
+        }
+    }
+
+   
