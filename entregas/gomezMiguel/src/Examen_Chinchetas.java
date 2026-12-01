@@ -136,5 +136,77 @@ public class Examen_Chinchetas {
             }
         }
     }
+ static void limpiarPantalla() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
 
+    static void moverJugador(String tecla, int[] posicionJugador, int[] limitesMapa) {
+        int nuevaFila = posicionJugador[0];
+        int nuevaColumna = posicionJugador[1];
+
+        if (tecla.equalsIgnoreCase("w")) {
+            nuevaFila--;
+        } else if (tecla.equalsIgnoreCase("s")) {
+            nuevaFila++;
+        } else if (tecla.equalsIgnoreCase("a")) {
+            nuevaColumna--;
+        } else if (tecla.equalsIgnoreCase("d")) {
+            nuevaColumna++;
+        }
+
+        if (nuevaFila >= limitesMapa[0] && nuevaFila <= limitesMapa[1] && nuevaColumna >= limitesMapa[2] && nuevaColumna <= limitesMapa[3]) {
+            posicionJugador[0] = nuevaFila;
+            posicionJugador[1] = nuevaColumna;
+        }
+    }
+
+    static boolean hayChinchetaEn(int fila, int columna, int[][] chinchetasPosicion) {
+        for (int i = 0; i < chinchetasPosicion.length; i++) {
+            if (chinchetasPosicion[i][0] == fila && chinchetasPosicion[i][1] == columna) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static int obtenerIndiceChincheta(int fila, int columna, int[][] chinchetasPosicion) {
+        for (int i = 0; i < chinchetasPosicion.length; i++) {
+            if (chinchetasPosicion[i][0] == fila && chinchetasPosicion[i][1] == columna) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista, int[][] chinchetasPosicion, int[] chinchetasOrden, int siguienteChinchetaRecoger, int modo) {
+        int mitadAlto = altoVista / 2;
+        int mitadAncho = anchoVista / 2;
+
+        int filaInicio = posicionJugador[0] - mitadAlto;
+        int colInicio = posicionJugador[1] - mitadAncho;
+
+        for (int i = 0; i < altoVista; i++) {
+            int f = filaInicio + i;
+            for (int j = 0; j < anchoVista; j++) {
+                int c = colInicio + j;
+
+                if (f == posicionJugador[0] && c == posicionJugador[1]) {
+                    System.out.print(" @ ");
+                } else if (f >= 0 && f < mundo.length && c >= 0 && c < mundo[0].length) {
+                    int idxChincheta = obtenerIndiceChincheta(f, c, chinchetasPosicion);
+                    if (idxChincheta != -1) {
+                        System.out.print(" *" + (idxChincheta + 1));
+                    } else {
+                        System.out.print(mosaicos[mundo[f][c]]);
+                    }
+                } else {
+                    System.out.print("   ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
+          
    
